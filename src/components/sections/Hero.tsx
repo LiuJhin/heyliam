@@ -1,45 +1,56 @@
+"use client";
+
 import { LazyHeroScene } from "@/src/components/scenes/LazyHeroScene";
-import { Container } from "@/src/components/ui/Container";
-import { heroCallouts, heroLines } from "@/src/data/site";
+import { heroLines } from "@/src/data/site";
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-10">
-      <Container className="grid min-h-[calc(100vh-4rem)] gap-14 pb-20 pt-16 lg:grid-cols-[minmax(0,1.2fr)_30rem] lg:items-end lg:pb-24">
-        <div className="flex flex-col justify-between gap-16">
-          <div className="space-y-8">
-            <p className="eyebrow">Featured Studio</p>
-            <h1 className="balance-text max-w-5xl text-5xl font-medium leading-[0.95] tracking-tight text-black sm:text-7xl lg:text-[7rem]">
-              {heroLines[0]}
-              <br />
-              {heroLines[1]}
-            </h1>
-          </div>
+    <section
+      id="top"
+      className="relative w-full bg-[#f4f2ec] text-black selection:bg-black selection:text-white"
+    >
+      {/* 标语行：采用与上方 Header 纵向绝对严丝合缝的 12 列网格 */}
+      <div className="grid w-full grid-cols-1 pb-16 pt-2 px-4 sm:px-6 md:grid-cols-12 lg:px-12">
+        {/* 关键对齐点：左侧空出 3 列（宽度和上方的 LUSION 标志完全一致） */}
+        <div className="hidden md:col-span-3 md:block" />
 
-          <div className="grid gap-6 border-t border-black/10 pt-8 sm:grid-cols-2">
-            {heroCallouts.map((line) => (
-              <div key={line} className="space-y-2">
-                <p className="text-xs uppercase tracking-[0.25em] text-black/35">
-                  Statement
-                </p>
-                <p className="text-2xl font-medium tracking-tight text-black sm:text-3xl">
-                  {line}
-                </p>
-              </div>
-            ))}
-          </div>
+        {/* 中间：占据 7 列。现在它的左边缘将与 Header 里的空白区起点（即 LOGO 结束的位置）垂直绝对对齐 */}
+        <div className="col-span-12 md:col-span-7">
+          <h1 className="max-w-4xl text-[7.5vw] font-normal leading-[1.15] tracking-tight text-black sm:text-4xl md:text-[2.4rem] lg:text-[2.65rem]">
+            {heroLines
+              ? heroLines[0]
+              : "We help brands create digital experiences"}
+          </h1>
         </div>
 
-        <div className="flex flex-col gap-6 lg:pb-4">
+        <div className="hidden md:col-span-2 md:block" />
+      </div>
+
+      {/* 3D 舞台容器：贴合全局大边距 */}
+      <div className="px-4 sm:px-6 lg:px-12">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2.5rem] bg-[#050505] shadow-[0_30px_70px_rgba(0,0,0,0.07)] md:aspect-[21/9]">
           <LazyHeroScene />
-          <div className="flex items-center justify-between border-t border-black/10 pt-4 text-sm text-black/50">
-            <span>Immersive, tactile, editorial.</span>
-            <a href="#work" className="transition hover:text-black">
-              Featured Work
-            </a>
-          </div>
         </div>
-      </Container>
+      </div>
+
+      {/* 底部加号网格刻度栏 */}
+      <div className="w-full px-4 sm:px-6 lg:px-12">
+        <div className="relative flex items-center justify-between py-6 text-[10px] font-bold uppercase tracking-[0.25em] text-black/40">
+          <span className="text-base font-light select-none">+</span>
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-6">
+            <span className="text-base font-light opacity-60 hidden sm:inline">
+              +
+            </span>
+            <span className="tracking-[0.3em] font-medium text-black/70">
+              Scroll to explore
+            </span>
+            <span className="text-base font-light opacity-60 hidden sm:inline">
+              +
+            </span>
+          </div>
+          <span className="text-base font-light select-none">+</span>
+        </div>
+      </div>
     </section>
   );
 }

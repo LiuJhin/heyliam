@@ -10,7 +10,10 @@ export const heroLines = [
   "that connect with their audience.",
 ] as const;
 
-export const heroCallouts = ["Beyond Visions", "Within Reach"] as const;
+export const heroCallouts = [
+  "Beyond Visions",
+  "Within Reach",
+] as const;
 
 export const studioIntro = {
   eyebrow: "Digital Production Studio",
@@ -92,11 +95,7 @@ export const philosophy = {
     "At Lusion, we do not follow trends for the sake of it. We believe in a different approach, one centered around the brand, the audience, and the art of creating a memorable, personalized experience.",
     "Our commitment goes beyond fleeting patterns. The focus is on crafting digital journeys that resonate uniquely and leave a lasting impression.",
   ],
-  closingLines: [
-    "Step into a new world",
-    "and let your",
-    "imagination run wild",
-  ],
+  closingLines: ["Step into a new world", "and let your", "imagination run wild"],
 } as const;
 
 export const contactOptions = [

@@ -3,9 +3,14 @@
 import dynamic from "next/dynamic";
 
 const HeroScene = dynamic(() => import("@/src/components/scenes/HeroScene"), {
+  // 骨架屏加载状态（Skeleton Loading），纯黑背景确保不闪烁
   loading: () => (
-    <div className="flex h-full min-h-[26rem] items-center justify-center bg-white/60">
-      <div className="h-24 w-24 rounded-full border border-black/10 bg-black/5" />
+    <div className="flex h-full w-full items-center justify-center bg-[#050505]">
+      {/* 极简呼吸圈 */}
+      <div className="relative flex h-16 w-16 items-center justify-center">
+        <div className="absolute h-full w-full animate-ping rounded-full bg-purple-500/20 opacity-75" />
+        <div className="h-6 w-6 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm" />
+      </div>
     </div>
   ),
   ssr: false,
@@ -13,7 +18,8 @@ const HeroScene = dynamic(() => import("@/src/components/scenes/HeroScene"), {
 
 export function LazyHeroScene() {
   return (
-    <div className="h-full min-h-[26rem] overflow-hidden rounded-[2rem] border border-black/10 bg-white/60">
+    // 移除白底、移除内部圆角和边框，将其彻底做成 100% 镂空的深邃黑舞台
+    <div className="h-full w-full overflow-hidden bg-[#050505]">
       <HeroScene />
     </div>
   );

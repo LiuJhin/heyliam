@@ -18,9 +18,7 @@ export function ProjectListItem({
   return (
     <article className="grid gap-8 border-t border-black/10 py-8 lg:grid-cols-[9rem_minmax(0,1fr)_20rem] lg:items-center lg:py-10">
       <div className="space-y-3">
-        <p className="text-xs tracking-[0.22em] text-black/40 uppercase">
-          {index}
-        </p>
+        <p className="text-xs tracking-[0.22em] text-black/40 uppercase">{index}</p>
         <p className="text-xs leading-6 text-black/56">{category}</p>
       </div>
 

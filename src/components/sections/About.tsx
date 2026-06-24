@@ -20,9 +20,7 @@ export function About() {
           <h2 className="balance-text max-w-4xl text-3xl font-medium leading-tight tracking-tight text-black sm:text-5xl">
             {studioIntro.title}
           </h2>
-          <p className="max-w-3xl text-lg leading-8 text-black/62">
-            {studioIntro.description}
-          </p>
+          <p className="max-w-3xl text-lg leading-8 text-black/62">{studioIntro.description}</p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             {capabilities.map((item) => (
@@ -43,12 +41,8 @@ export function About() {
             key={item.title}
             className="rounded-[1.75rem] bg-white/45 p-6"
           >
-            <h3 className="text-xl font-medium tracking-tight text-black">
-              {item.title}
-            </h3>
-            <p className="mt-3 text-sm leading-7 text-black/58">
-              {item.description}
-            </p>
+            <h3 className="text-xl font-medium tracking-tight text-black">{item.title}</h3>
+            <p className="mt-3 text-sm leading-7 text-black/58">{item.description}</p>
           </article>
         ))}
       </Container>
